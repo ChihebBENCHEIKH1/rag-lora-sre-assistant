@@ -1,0 +1,42 @@
+[
+  {
+    "instruction": "What should I do when a pod is in CrashLoopBackOff?",
+    "response": "1. Check logs: kubectl logs <pod> --previous. 2. Check events: kubectl describe pod <pod>. 3. Common causes: OOMKilled (increase memory limits), failing health checks (fix readiness/liveness probes), missing config (check ConfigMaps/Secrets), image pull errors (verify image tag and registry auth). 4. If OOMKilled, check resource limits in the deployment spec and increase memory."
+  },
+  {
+    "instruction": "How do I debug high latency on an API endpoint?",
+    "response": "1. Check application metrics: look at p50, p95, p99 latency in your monitoring (Grafana/Datadog). 2. Check database: run EXPLAIN ANALYZE on slow queries, look for missing indexes, connection pool exhaustion. 3. Check network: verify no packet loss between services, check DNS resolution time. 4. Check dependencies: are downstream services slow? Use distributed tracing (Jaeger/Zipkin). 5. Check resource saturation: CPU throttling, memory pressure, disk I/O. 6. Profile the application: use pprof (Go), py-spy (Python), or async-profiler (Java)."
+  },
+  {
+    "instruction": "How do I set up a CI/CD pipeline with GitHub Actions?",
+    "response": "1. Create .github/workflows/ci.yml. 2. Define triggers: on push/PR to main. 3. Steps: checkout code, set up language runtime, install deps, run linting, run tests, build artifact. 4. For CD: add a deploy job that depends on CI passing, use environment secrets for credentials, deploy to staging first then production with manual approval gate. 5. Use caching (actions/cache) to speed up builds. 6. Add status badges to README."
+  },
+  {
+    "instruction": "What is the difference between blue-green and canary deployments?",
+    "response": "Blue-green: run two identical environments (blue=current, green=new). Switch all traffic at once. Easy rollback by switching back. Downside: double the infrastructure cost. Canary: gradually shift traffic (1% -> 5% -> 25% -> 100%) to the new version. Monitor error rates and latency at each step. Rollback by shifting traffic back. More resource efficient but more complex to set up. Use canary for high-traffic services where you need gradual confidence. Use blue-green for simpler setups or databases."
+  },
+  {
+    "instruction": "How do I handle secrets in Kubernetes?",
+    "response": "1. Never store secrets in git or container images. 2. Use Kubernetes Secrets with encryption at rest enabled. 3. Better: use external secret managers like HashiCorp Vault, AWS Secrets Manager, or GCP Secret Manager with External Secrets Operator. 4. Mount secrets as volumes, not environment variables (env vars leak in logs and process listings). 5. Rotate secrets regularly using automated rotation. 6. Use RBAC to restrict who can read secrets. 7. Audit secret access with audit logging."
+  },
+  {
+    "instruction": "How do I write an effective incident postmortem?",
+    "response": "Structure: 1. Summary: one paragraph of what happened, impact, and duration. 2. Timeline: detailed chronological events from detection to resolution. 3. Root cause: the actual technical cause, not human blame. 4. Impact: users affected, revenue lost, SLA impact. 5. What went well: detection, response, communication. 6. What went wrong: gaps in monitoring, slow response, missing runbooks. 7. Action items: concrete tasks with owners and deadlines. Key principle: blameless culture. Focus on systemic improvements, not individual mistakes."
+  },
+  {
+    "instruction": "How do I set up monitoring and alerting for a production service?",
+    "response": "1. Four golden signals: latency, traffic, errors, saturation. 2. Use Prometheus + Grafana or Datadog. 3. Instrument your app: expose /metrics endpoint with request duration, error count, active connections. 4. Set up alerts: error rate > 1% for 5 min, p99 latency > 500ms for 10 min, CPU > 80% for 15 min. 5. Avoid alert fatigue: only alert on actionable items, use warning vs critical severity. 6. Set up PagerDuty/OpsGenie rotation. 7. Create runbooks for each alert. 8. Dashboard hierarchy: overview -> service -> component."
+  },
+  {
+    "instruction": "How do I optimize Docker images for production?",
+    "response": "1. Use multi-stage builds to separate build and runtime. 2. Use slim/distroless base images (gcr.io/distroless). 3. Order layers by change frequency (deps first, code last) for better caching. 4. Use .dockerignore to exclude unnecessary files. 5. Don't run as root: use USER directive. 6. Pin dependency versions for reproducibility. 7. Scan for vulnerabilities with Trivy or Snyk. 8. Keep images under 100MB when possible. 9. Use BuildKit for parallel builds and better caching."
+  },
+  {
+    "instruction": "How do I implement rate limiting for an API?",
+    "response": "1. Choose algorithm: token bucket (smooth, allows bursts), sliding window (precise), fixed window (simple). 2. Decide scope: per user, per IP, per API key, global. 3. Implementation options: application-level (Redis + middleware), API gateway (Kong, Envoy), cloud-native (AWS API Gateway, GCP Cloud Endpoints). 4. Return proper headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset. 5. Return 429 Too Many Requests with Retry-After header. 6. Have different limits for different tiers (free vs paid). 7. Log rate limit hits for abuse detection."
+  },
+  {
+    "instruction": "How do I set up a Terraform project structure?",
+    "response": "1. Directory structure: environments/dev, environments/staging, environments/prod, modules/. 2. Use remote state with locking (S3+DynamoDB or GCS). 3. One module per logical component (networking, compute, database). 4. Use variables.tf, outputs.tf, main.tf, versions.tf per module. 5. Pin provider and module versions. 6. Use workspaces or separate state files per environment. 7. Run terraform plan in CI, terraform apply with manual approval. 8. Use tflint and checkov for validation. 9. Tag all resources consistently."
+  }
+]
